@@ -9,3 +9,9 @@
 - P1 valida presupuesto, capacidad, IDs, tipos, positividad y ausencia de nulos; congela los datos con el equipo.
 - Orden final: datos → AHP → compromiso → sensibilidad → regresión → AHP híbrido.
 - App conceptual: preferencias, resultados y predicción. No requiere frontend funcional.
+
+## Actualización P1
+- Matriz v1 candidata a congelación: mismos valores de la guía, aprobación del equipo pendiente.
+- `load_inputs(path)` reconstruye P1 desde las fuentes; `export_p1(path)` escribe CSV. `path` apunta a la carpeta data. No redondear cálculos internos.
+- `python run_all.py --p1-only` ejecuta la etapa de datos y figuras; integración final pendiente de módulos P2–P4 y firma definitiva de regresión.
+- No modificar las columnas, índices ni valores comunes sin acuerdo. Factor de emisión ilustrativo, no oficial.
