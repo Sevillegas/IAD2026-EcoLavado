@@ -1,0 +1,7 @@
+id,parent,column,direction,unit
+Z1,C1,Z1,min,COP
+Z2,C1,Z2,max,meses
+Z3,C2,Z3,max,kg
+Z4,C2,Z4,min,dB(A)
+Z5,C3,Z5,min,L/ciclo
+Z6,C3,Z6,min,kg CO2e/año

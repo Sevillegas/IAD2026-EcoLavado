@@ -1,0 +1,6 @@
+id,name,price_cop,warranty_months,capacity_kg,noise_db,water_l_cycle,kwh_cycle
+A1,Carga superior básica,1250000,12,9,76,105,0.85
+A2,Carga frontal eficiente,2050000,24,10,70,48,0.45
+A3,Carga superior inverter,1780000,24,12,72,78,0.6
+A4,Carga frontal premium,2650000,36,11,66,42,0.35
+A5,Carga superior gran capacidad,2250000,36,15,74,95,0.78

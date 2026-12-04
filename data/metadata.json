@@ -1,0 +1,8 @@
+{
+  "cycles_per_year": 208,
+  "emission_factor": 0.2,
+  "seed": 42,
+  "budget_cop": 2800000,
+  "min_capacity_kg": 8,
+  "data_status": "synthetic_provisional"
+}

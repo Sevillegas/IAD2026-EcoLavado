@@ -1,0 +1,1 @@
+"""EcoLavado: análisis multicriterio discreto."""
