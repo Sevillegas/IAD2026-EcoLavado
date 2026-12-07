@@ -4,5 +4,8 @@
   "seed": 42,
   "budget_cop": 2800000,
   "min_capacity_kg": 8,
-  "data_status": "synthetic_provisional"
+  "data_status": "synthetic_v1_pending_team_approval",
+  "emission_factor_unit": "kg CO2e/kWh",
+  "emission_factor_source": "Supuesto ilustrativo, no factor oficial",
+  "cycles_assumption": "4 ciclos/semana por 52 semanas"
 }

@@ -1,25 +1,23 @@
 # IAD2026-EcoLavado
-Proyecto de Introducción al Análisis de Decisiones. Datos sintéticos provisionales; validar y congelar con el equipo.
+Proyecto académico de Introducción al Análisis de Decisiones. Selección sostenible de lavadoras con cinco perfiles sintéticos. P1 implementado; P2–P4 pendientes de integración.
 
-## Instalación (Windows PowerShell)
+## Ejecutar P1 desde la raíz (Windows PowerShell)
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+python -m venv .venv_p1
+.\.venv_p1\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest -q
-python run_all.py
+python run_all.py --p1-only
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_data.ipynb
 ```
-Abrir la raíz en VS Code. Seleccionar el intérprete .venv para los notebooks.
+Si el entorno ya existe, omitir creación e instalación. Seleccionar `.venv_p1` como intérprete/kernel de VS Code. Python 3.13.9 utilizado por P1 en Windows; la guía sugería 3.11. Los requisitos originales permanecen sin fijar; `requirements-p1-tested.txt` registra las versiones instaladas por P1 según su terminal (verificar con `pip check`).
 
-## Ramas
-- main: entrega final
-- develop: integración
-- p1-data-design: datos, diseño y orquestación
-- p2-ahp: pesos y AHP
-- p3-compromise: programación de compromiso
-- p4-sensitivity-regression: sensibilidad y regresión
+## Contratos y ramas
+Consultar `docs/CONTRATOS.md`. `load_inputs()` retorna DataFrame 5×6 y Series de direcciones; `export_p1()` regenera el CSV. `run_all.py --p1-only` genera matriz y figuras; la ejecución sin bandera retorna código 2 mientras falte la integración completa.
+- main: entrega estable; develop: integración.
+- p1-data-design: datos, diseño, orquestación.
+- p2-ahp, p3-compromise, p4-sensitivity-regression: módulos independientes.
+Cada integrante crea su rama desde develop actualizado y abre PR hacia develop. No subir entornos ni secretos. Datos v1 candidatos a congelación con aprobación del equipo; cambios posteriores requieren acuerdo. Confirmar autorización de cuatro integrantes con la docente.
 
-Este ZIP no contiene historial Git. Si ya creaste el repositorio remoto, clónalo y copia el contenido de esta carpeta en su raíz, conservando .git. Crea develop desde main y publica la base mediante PR de p1-data-design; después crea las ramas de los compañeros desde develop actualizado. No subas .venv.
-
-## Estado inicial
-CSV y JSON precargados de la guía. Los módulos, pruebas, notebooks y secciones son plantillas pendientes de desarrollo. run_all.py solo verifica presencia de entradas por ahora. Consultar docs/CONTRATOS.md. Los datos y factor de emisión no son mediciones comerciales ni oficiales. Confirmar modalidad de cuatro integrantes con el profesor.
+## Salidas
+`data/p1.csv`, `outputs/p1/price.png`, `emissions.png`, `hierarchy.png`, `app_mockup.png`, `notebooks/01_data.ipynb` y `report/p1.md`. Datos sintéticos sin validación comercial; factor de emisión ilustrativo. No hay recomendación global hasta integrar métodos.
