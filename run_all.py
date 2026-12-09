@@ -1,4 +1,4 @@
-"""Orquestador del proyecto EcoLavado: datos -> AHP -> compromiso -> sensibilidad -> regresión -> AHP híbrido."""
+"""Orquestador del proyecto EcoLavado: datos -> AHP -> compromiso -> sensibilidad -> regresión -> AHP híbrido -> esquema de la app."""
 import argparse
 import time
 
@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 from ecolavado.ahp_outputs import generate_ahp_outputs
 from ecolavado.compromise import run_p3
 from ecolavado.data import ROOT, export_p1, load_inputs
-from ecolavado.p1_outputs import generate_figures
+from ecolavado.p1_outputs import generate_app_mockup, generate_figures
 from ecolavado.regression import run_p4_pipeline
 
 
@@ -38,11 +38,17 @@ def stage_p4():
     run_p4_pipeline(seed=42)
 
 
+def stage_app():
+    # Esquema de la app con los resultados reales de P2 a P4 (debe ir después de ellos).
+    generate_app_mockup(ROOT)
+
+
 STAGES = [
     ("P1 datos y figuras", stage_p1),
     ("P2 pesos y AHP", stage_p2),
     ("P3 programación de compromiso", stage_p3),
     ("P4 sensibilidad, regresión y AHP híbrido", stage_p4),
+    ("App esquema de tres pantallas con resultados", stage_app),
 ]
 
 

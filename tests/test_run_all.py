@@ -3,7 +3,7 @@ import run_all
 
 def test_stage_order():
     names = [n.split()[0] for n, _ in run_all.STAGES]
-    assert names == ["P1", "P2", "P3", "P4"]
+    assert names == ["P1", "P2", "P3", "P4", "App"]
 
 
 def test_main_runs_stages_in_order(monkeypatch):
