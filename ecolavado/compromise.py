@@ -34,7 +34,6 @@ def _validate(p1, weights, directions):
 
 
 def ideal_antiideal(p1, directions):
-    """Mejor (ideal) y peor (antiideal) valor observado de cada criterio."""
     d = directions.reindex(p1.columns)
     is_max = d.eq("max")
     return pd.DataFrame({
@@ -45,7 +44,6 @@ def ideal_antiideal(p1, directions):
 
 
 def deviations(p1, directions):
-    """d_ij = (ideal - x) / (ideal - antiideal), en [0, 1]. Criterio constante: 0."""
     ref = ideal_antiideal(p1, directions)
     span = ref.ideal.astype(float) - ref.antiideal.astype(float)
     d = (ref.ideal.astype(float) - p1.astype(float)) / span.replace(0, np.nan)
@@ -53,7 +51,6 @@ def deviations(p1, directions):
 
 
 def rank_compromise(p1, weights, directions, metric):
-    """Ranking por distancia al ideal (menor es mejor). metric: 1, 2 o 'inf'."""
     if metric not in METRICS:
         raise ValueError("metric debe ser 1, 2 o 'inf'")
     values, w, d = _validate(p1, weights, directions)
@@ -75,7 +72,6 @@ def all_rankings(p1, weights, directions):
 
 
 def comparison_table(rankings, ahp=None):
-    """Posiciones por alternativa. Solo compara posiciones: score AHP y distancias no son comparables."""
     table = rankings.pivot(index="id", columns="metric", values="rank")[list(LABELS.values())]
     table.columns = [f"rank_{c}" for c in table.columns]
     if ahp is not None:
@@ -89,7 +85,6 @@ def comparison_table(rankings, ahp=None):
 
 
 def load_p2(root=ROOT):
-    """Devuelve (pesos, ranking_ahp, es_provisional)."""
     folder = Path(root) / "outputs" / "p2"
     w_file, r_file = folder / "weights.csv", folder / "ahp_ranking.csv"
     if w_file.exists() != r_file.exists():
@@ -131,7 +126,6 @@ def _plot_deviations(wd, path, note):
 
 
 def run_p3(root=ROOT):
-    """Genera las salidas de P3. Sin P2, escribe en outputs/p3/provisional/."""
     root = Path(root)
     p1, directions = load_inputs(root / "data")
     weights, ahp, provisional = load_p2(root)
@@ -158,7 +152,5 @@ if __name__ == "__main__":
     import matplotlib
     matplotlib.use("Agg")
     result = run_p3()
-    if result["provisional"]:
-        print("AVISO: faltan los archivos de P2. Resultados con PESOS DE PRUEBA.")
     print(result["rankings"].to_string(index=False))
     print(result["comparison"].to_string(index=False))
