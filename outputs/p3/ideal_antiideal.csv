@@ -1,0 +1,7 @@
+id,direction,ideal,antiideal
+Z1,min,1250000.0,2650000.0
+Z2,max,36.0,12.0
+Z3,max,15.0,9.0
+Z4,min,66.0,76.0
+Z5,min,42.0,105.0
+Z6,min,14.56,35.36
