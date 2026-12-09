@@ -1,0 +1,6 @@
+id,rank_AHP,rank_L1,rank_L2,rank_Linf,AHP_minus_L1,AHP_minus_L2,AHP_minus_Linf
+A1,5,5,5,5,0,0,0
+A2,2,2,1,1,0,1,1
+A3,3,3,3,2,0,0,1
+A4,1,1,2,3,0,-1,-2
+A5,4,4,4,4,0,0,0
